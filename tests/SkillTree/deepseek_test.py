@@ -8,7 +8,7 @@ from threading import Thread
 import unittest
 from unittest.mock import patch
 
-path = Path(__file__).resolve().parents[2] / 'prototypes' / 'SkillTree' / 'deepseek.py'
+path = Path(__file__).resolve().parents[2] / 'prototypes' / 'SkillTree' / 'ai' / 'deepseek.py'
 spec = importlib.util.spec_from_file_location('relay', path)
 relay = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(relay)

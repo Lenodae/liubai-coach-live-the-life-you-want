@@ -1,8 +1,8 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
-const {status, setStatus, unlock, master, next, opensAfterMastery} = require('../../prototypes/SkillTree/tree')
-const {summary, record} = require('../../prototypes/SkillTree/practice')
-const {maps, skills, demo} = require('../../prototypes/SkillTree/example')
+const {status, setStatus, unlock, master, next, opensAfterMastery} = require('../../prototypes/SkillTree/nodes/tree')
+const {summary, record} = require('../../prototypes/SkillTree/practice/practice')
+const {maps, skills, demo} = require('../../prototypes/SkillTree/data/example')
 const skill = id => skills.find(s => s.id === id)
 const fresh = () => demo('2026-01-02', '2026-01-01')
 
@@ -129,14 +129,18 @@ test('子技能和整体独立判断，掌握组合条件只开放练习', () =>
   assert.equal(status(skill('reports'),p),'active')
 })
 
-test('从本地打开时，科技树脚本与样式均在入口目录内', () => {
+test('按功能归类的页面资源均在入口目录下，离线加载无需跨目录访问', () => {
   const {readFileSync,realpathSync} = require('node:fs')
-  const {resolve,dirname} = require('node:path')
+  const {resolve,sep} = require('node:path')
   const base = realpathSync(resolve(__dirname,'../../prototypes/SkillTree'))
   const html = readFileSync(resolve(base,'index.html'),'utf8')
   const assets = Array.from(html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/g),m=>m[1])
-  assert.ok(assets.includes('practice.js'))
+  assert.ok(assets.includes('practice/practice.js'))
+  assert.ok(assets.includes('data/storage.js'))
+  assert.ok(assets.includes('ui/style.css'))
+  assert.equal(assets.length,new Set(assets).size)
   for (const asset of assets) {
-    assert.equal(dirname(realpathSync(resolve(base,asset))),base,asset)
+    assert.match(asset,/^[a-z-]+\/[a-z-]+\.(js|css)$/)
+    assert.ok(realpathSync(resolve(base,asset)).startsWith(base+sep),asset)
   }
 })

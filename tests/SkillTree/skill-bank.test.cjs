@@ -1,6 +1,6 @@
 const {test}=require('node:test')
 const assert=require('node:assert/strict')
-const bank=require('../../prototypes/SkillTree/skill-bank')
+const bank=require('../../prototypes/SkillTree/ai/skill-bank')
 
 test('离线发散会匹配所选领域，去掉重名和不完整建议，遵守数量上限',()=>{
   const sources=[{name:'Python'},{name:'Excel 操作'}]

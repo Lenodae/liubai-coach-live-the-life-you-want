@@ -1,7 +1,7 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
-const Library = require('../../prototypes/SkillTree/library')
-const {maps, skills, demo} = require('../../prototypes/SkillTree/example')
+const Library = require('../../prototypes/SkillTree/nodes/library')
+const {maps, skills, demo} = require('../../prototypes/SkillTree/data/example')
 const sample = () => structuredClone({maps, skills, progress:demo('2026-01-02','2026-01-01')})
 const blank = {name:'',why:'',estimate:null,requires:[]}
 
@@ -37,7 +37,7 @@ test('删除节点或整棵树时清除对应的自主解锁记录',()=>{
 
 test('平级关联双向共享，不影响层级、解锁或掌握状态',()=>{
   const db=sample(), tree=db.maps.talk
-  const {status}=require('../../prototypes/SkillTree/tree')
+  const {status}=require('../../prototypes/SkillTree/nodes/tree')
   const original=structuredClone(db)
   const states=()=>db.skills.map(s=>status(s,db.progress))
   const before=states()

@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
-exec python3 prototypes/SkillTree/deepseek.py
+exec python3 prototypes/SkillTree/ai/deepseek.py
