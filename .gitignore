@@ -1,0 +1,29 @@
+# 系统和编辑器
+.DS_Store
+._*
+*.swp
+.idea/
+xcuserdata/
+*.xcuserstate
+
+# 本地配置、凭据和个人练习数据
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+/data/local/
+/secrets/
+
+# 依赖、缓存与构建产物
+.build/
+DerivedData/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+/build/
+/dist/
+/coverage/
